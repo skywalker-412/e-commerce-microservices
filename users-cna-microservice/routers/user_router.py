@@ -1,9 +1,21 @@
+
 from typing import List, Optional
+from pydantic import BaseModel
 
 from fastapi import APIRouter, Depends
 
 from db.dals.user_dal import UserDAL
 from db.models.user import User
+
+# Pydantic model for response
+class UserOut(BaseModel):
+    id: int
+    name: str
+    email: str
+    mobile: int
+
+    class Config:
+        orm_mode = True
 from dependencies import get_user_dal
 
 router = APIRouter()
@@ -24,6 +36,6 @@ async def update_user(user_id: int, name: Optional[str] = None, email: Optional[
 async def get_user(user_id: int, user_dal: UserDAL = Depends(get_user_dal)):
     return await user_dal.get_user(user_id)
 
-@router.get("/users")
-async def get_all_users(user_dal: UserDAL = Depends(get_user_dal)) -> List[User]:
+@router.get("/users", response_model=List[UserOut])
+async def get_all_users(user_dal: UserDAL = Depends(get_user_dal)) -> List[UserOut]:
     return await user_dal.get_all_users()
