@@ -1,7 +1,11 @@
 const { MongoClient } = require('mongodb');
-const connectionString = process.env.MONGO_URI;
-console.log(connectionString)
-const database = process.env.DATABASE;
+// MongoDB connection string and database name from environment variables
+// Example usage:
+//   MONGO_URI="mongodb://mongodb:27017/productsdb"
+//   DATABASE="productsdb"
+const connectionString = process.env.MONGO_URI || "mongodb://mongodb:27017/productsdb";
+console.log('MongoDB connection string:', connectionString);
+const database = process.env.DATABASE || "productsdb";
 const client = new MongoClient(connectionString, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
