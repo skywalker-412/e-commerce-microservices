@@ -105,3 +105,22 @@ REACT_APP_SEARCH_URL_BASE=http://search-service:4000/
 REACT_APP_USERS_URL_BASE=http://users-service:9090/
 
 This ensures the frontend can communicate with all backend services when running in Docker.
+
+
+docker network create ecommerce-net 2>/dev/null || true && \
+docker run -d --name mongodb --network ecommerce-net -p 27017:27017 mongo:5 && \
+docker run -d --name redis --network ecommerce-net redis:7-alpine && \
+docker run -d --name cart-service --network ecommerce-net -p 8081:8080 \
+  -e SPRING_REDIS_HOST=redis \
+  -e SPRING_REDIS_PORT=6379 \
+  cart-cna-microservice:latest && \
+docker run -d --name products-service --network ecommerce-net -p 8082:5000 \
+  -e MONGO_URI="mongodb://mongodb:27017/productsdb" \
+  -e DATABASE="productsdb" \
+  products-cna-microservice:latest && \
+docker run -d --name search-service --network ecommerce-net -p 8083:4000 \
+  search-cna-microservice:latest && \
+docker run -d --name users-service --network ecommerce-net -p 8084:9090 \
+  users-cna-microservice:latest && \
+docker run -d --name store-ui --network ecommerce-net -p 3000:80 \
+  store-ui:latest
