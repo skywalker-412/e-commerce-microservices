@@ -1,0 +1,14 @@
+
+node_modules
+build
+dist
+*.log
+Dockerfile
+docker-compose*
+.env.local
+.env.development.local
+.env.test.local
+.git
+.gitignore
+README.mdnode_modules
+.env.local
